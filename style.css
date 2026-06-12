@@ -1,0 +1,51 @@
+*{
+    background-image: url("background.png");
+} 
+
+#gameOverBox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup {
+    background: #222;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    width: 400px;
+    box-shadow: 0 0 30px cyan;
+    border: 3px solid cyan;
+    font-family: Verdana;
+}
+
+.popup h1 {
+    color: rgb(64, 73, 210);
+    font-size: 50px;
+}
+
+.popup button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 8px;
+    background: lime;
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.start{
+    padding: 10px 20px;
+    color: black;
+}

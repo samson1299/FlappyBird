@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <canvas id="birdCanvas" width="1800" height="691"></canvas>
+    <div id="gameOverBox" class="hidden">
+        <div class="popup">
+            <h1>GAME OVER</h1>
+            <p id="finalScore"></p>
+            <p id="bestScore"></p>
+
+            <button onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+   
+
+    <script>
+       
+         let started = false;
+            let yVelocity = 0;
+
+        document.onkeydown = function () {
+
+                if (!started) {
+                    started = true;
+                    main();
+                }
+
+                yVelocity = -30;
+            }
+
+       
+
+        async function main() {
+
+           
+
+            const bird = new Image();
+            const tower = new Image();
+            tower.src = "tower.png";
+            bird.src = "bird.png";
+            let score = 0;
+            let highScore = localStorage.getItem('highScore') || 0;
+
+
+            let y = 0;
+
+            let yAcc = 9.8;
+
+
+            let towersx = 800;
+            let towers = [];
+            let gap = 260;
+
+            let gameOver = false;
+
+
+            const canvas = document.getElementById('birdCanvas');
+            const ctx = canvas.getContext("2d");
+
+
+           
+
+            for (let i = 0; i < 10000; i++) {
+                yVelocity = yVelocity + 0.33 * yAcc;
+                y = y + yVelocity * 0.33;
+
+                if (y < 0 || y + 100 > canvas.height) {
+                    document.getElementById("gameOverBox").classList.remove("hidden");
+                    document.getElementById("finalScore").innerHTML = "Score : " + score;
+                    document.getElementById("bestScore").innerHTML = "High Score" + highScore;
+                    return;
+                }
+
+                ctx.clearRect(0, 0, 1800, 691);
+
+                ctx.drawImage(bird, 10, y, 100, 100);
+
+                if (i % 60 === 0) {
+                    let gapY = Math.random() * 500;
+                    towers.push({ x: 1800, gapY: gapY, passed: false });
+                }
+
+                for (let j = 0; j < towers.length; j++) {
+                    let t = towers[j];
+
+                    t.x -= 5;
+
+                    ctx.drawImage(tower, t.x, 0, 80, t.gapY);
+
+
+
+                    ctx.drawImage(tower, t.x, t.gapY + gap, 80, canvas.height - (t.gapY + gap));
+
+
+
+
+                    let birdX = 10;
+                    let birdY = y;
+                    let birdWidth = 100;
+                    let birdHeight = 100;
+
+                    if (!t.passed && birdX + birdHeight > t.x + 50) {
+                        score++;
+                        t.passed = true;
+
+                        if (score > highScore) {
+                            highScore = score;
+                            localStorage.setItem("highScore", highScore);
+                        }
+                    }
+
+                    let hitTop =
+                        birdX < t.x + 50 &&
+                        birdX + birdWidth > t.x &&
+                        birdY < t.gapY;
+
+                    let hitBottom =
+                        birdX < t.x + 50 &&
+                        birdX + birdWidth > t.x &&
+                        birdY + birdHeight > t.gapY + gap;
+
+                }
+
+                towers = towers.filter(t => t.x > -50);
+
+                ctx.fillStyle = "rgba(0,0,0,0.5)";
+                ctx.fillRect(20, 20, 350, 140);
+
+                ctx.fillStyle = "yellow";
+                ctx.font = "bold 45px Verdana";
+
+
+
+
+                ctx.fillText("score: " + score, 40, 80);
+
+                ctx.fillStyle = "lime";
+
+                ctx.strokeText("High : " + highScore, 40, 140)
+                ctx.fillText("High : " + highScore, 40, 140)
+
+                await new Promise((r) => setTimeout(r, 30))
+
+
+            }
+
+
+
+        }
+         
+        function restartGame() {
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>
